@@ -39,7 +39,7 @@ func _process(delta):
 	#print("viewport size:", get_viewport_rect().size)
 	position = get_viewport_rect().size / 2 + Vector2(0, 300 - (heure * 22))
 	#sun_pointlight.position = position
-	print ("Sun Height:", position.y)
+	#print ("Sun Height:", position.y)
 	#print(get_viewport_rect().size)
 	
 	r += 0.05 * delta
@@ -51,7 +51,7 @@ func _process(delta):
 	$PointLight2D.energy = sunrays
 	#light -= (sunlight.dawn * 1.1) * delta
 	
-	print ("SUNRAYS ", sunrays)
+	#print ("SUNRAYS ", sunrays)
 	#sunrays -= heure
 	
 	#if sunrays < 0:

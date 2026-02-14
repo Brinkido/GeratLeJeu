@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://7eobrvr12ypa"]
+
+[ext_resource type="Script" uid="uid://pfvqecrv2ckk" path="res://Scripts/inventaire.gd" id="1_cerwn"]
+
+[sub_resource type="FontFile" id="FontFile_6eee5"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/24/0/ascent = 0.0
+cache/0/24/0/descent = 0.0
+cache/0/24/0/underline_position = 0.0
+cache/0/24/0/underline_thickness = 0.0
+cache/0/24/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_cerwn"]
+font = SubResource("FontFile_6eee5")
+font_size = 24
+font_color = Color(1, 1, 0.5372549, 1)
+outline_size = 2
+outline_color = Color(0.60755706, 0.57540864, 0.15702826, 1)
+shadow_size = 10
+stacked_outline_count = 1
+stacked_outline_0/size = 5
+
+[node name="Inventaire" type="Node2D" unique_id=683894197]
+script = ExtResource("1_cerwn")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1612764063]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer" unique_id=1057463315]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="." unique_id=873958503]
+offset_right = 318.0
+offset_bottom = 161.0
+text = "Inventaire"
+label_settings = SubResource("LabelSettings_cerwn")
+horizontal_alignment = 1

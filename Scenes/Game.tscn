@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cy124ui1c87j3" path="res://Scripts/SUNLIGHT.gd" id="7_tyjig"]
 [ext_resource type="Script" uid="uid://div5yw8vxuon2" path="res://Scripts/GameManager.gd" id="9_hmyg7"]
 [ext_resource type="PackedScene" uid="uid://ncq2ntr3ibiq" path="res://Scenes/Music.tscn" id="10_71axn"]
+[ext_resource type="PackedScene" uid="uid://0yu6dbr6cy7u" path="res://Scenes/Item.tscn" id="11_dahhg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2mgjn"]
 shader = ExtResource("3_8378r")
@@ -128,3 +129,6 @@ unique_name_in_owner = true
 script = ExtResource("9_hmyg7")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=520586918]
+
+[node name="Node2D" parent="." unique_id=1707948969 instance=ExtResource("11_dahhg")]
+position = Vector2(350, 475)

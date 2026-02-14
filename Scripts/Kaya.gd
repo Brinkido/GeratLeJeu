@@ -11,6 +11,7 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var lanterne = $Lanterne
 @onready var sunlight = $"../SUNLIGHT"
 @onready var game_manager: Node = %GameManager
+@onready var inventaire = $Inventaire
 
 func _physics_process(delta):
 	# Add the gravity.
@@ -43,5 +44,10 @@ func _physics_process(delta):
 		
 	else:
 		lanterne.enabled = false
+		
+#Inventaire
+
+	if Input.is_action_just_pressed("OuvrirInventaire"):
+		inventaire.visible = !inventaire.visible
 
 	move_and_slide()

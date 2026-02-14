@@ -16,9 +16,9 @@ func _ready():
 	heure = game_manager.heure
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	print("light:", self.energy)
-	print("dawn:", dawn)
-	print("")
+	#print("light:", self.energy)
+	#print("dawn:", dawn)
+	#print("")
 	self.energy = light
 	heure = game_manager.heure
 	dawn = 0.05

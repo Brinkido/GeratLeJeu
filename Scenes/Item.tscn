@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://0yu6dbr6cy7u"]
+
+[ext_resource type="Script" uid="uid://xnp3l7wbkqcu" path="res://Scripts/item.gd" id="1_2oiv6"]
+[ext_resource type="Texture2D" uid="uid://w6r0oq8y25nt" path="res://Sprites/items/sword.png" id="1_3r01x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3r01x"]
+radius = 18.0
+
+[node name="Node2D" type="Area2D" unique_id=578420811]
+script = ExtResource("1_2oiv6")
+
+[node name="Sword" type="Sprite2D" parent="." unique_id=1537077843]
+texture = ExtResource("1_3r01x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1796528163]
+shape = SubResource("CircleShape2D_3r01x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
