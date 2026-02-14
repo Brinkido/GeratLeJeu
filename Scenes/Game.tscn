@@ -1,0 +1,130 @@
+[gd_scene load_steps=16 format=3 uid="uid://dxf8fvoecw2wl"]
+
+[ext_resource type="PackedScene" uid="uid://c0v15404i0pip" path="res://Scenes/Kaya.tscn" id="1_0tvah"]
+[ext_resource type="Texture2D" uid="uid://bmmndd8qhjugd" path="res://Sprites/landscapes/ciel_jour.png" id="1_6xth5"]
+[ext_resource type="Shader" uid="uid://bqlf744trh758" path="res://Shaders/sun.gdshader" id="3_8378r"]
+[ext_resource type="Texture2D" uid="uid://cebihbinjcunt" path="res://Sprites/landscapes/soleil_jour.png" id="3_cpsya"]
+[ext_resource type="Script" uid="uid://fom3egst8b8r" path="res://Scripts/SoleilJour.gd" id="4_axmeq"]
+[ext_resource type="Texture2D" uid="uid://cor12crjr6xmk" path="res://Sprites/landscapes/dunes_jour2.png" id="5_dhb27"]
+[ext_resource type="Texture2D" uid="uid://dpl1sb4rfmwx0" path="res://Sprites/landscapes/gerat_jour_midground2_miror.png" id="7_mohse"]
+[ext_resource type="Script" uid="uid://cy124ui1c87j3" path="res://Scripts/SUNLIGHT.gd" id="7_tyjig"]
+[ext_resource type="Script" uid="uid://div5yw8vxuon2" path="res://Scripts/GameManager.gd" id="9_hmyg7"]
+[ext_resource type="PackedScene" uid="uid://ncq2ntr3ibiq" path="res://Scenes/Music.tscn" id="10_71axn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2mgjn"]
+shader = ExtResource("3_8378r")
+
+[sub_resource type="Gradient" id="Gradient_05du1"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tpmwt"]
+gradient = SubResource("Gradient_05du1")
+fill = 1
+fill_from = Vector2(0.508547, 0.478632)
+fill_to = Vector2(0.837607, 0.824786)
+
+[sub_resource type="Gradient" id="Gradient_853ed"]
+colors = PackedColorArray(1, 1, 1, 1, 0.0588235, 0.0588235, 0.0588235, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_socpr"]
+gradient = SubResource("Gradient_853ed")
+width = 5000
+height = 5000
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(4999.6, 5000)
+repeat = 1
+
+[node name="Game" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-602.0]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, -174.005)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-203, 856.005)
+scale = Vector2(1.52266, 2.97917)
+build_mode = 1
+polygon = PackedVector2Array(-1043.57, 27.1905, -2324.22, 129.902, -2855.53, 146.014, -3552.34, -10.7412, -3375.01, -32.8951, -2812.18, -75.1887, -2559.99, -59.0768, -2056.27, 17.4545, -1710.17, 21.4825, -917.473, -61.7622, -151.051, -77.874, 177.978, -76.1957, 562.174, -36.5874, 873.471, 12.7552, 987.745, 22.8251, 1139.45, 20.1398, 1407.41, 17.4545, 1584.73, -4.36363, 1881.58, -45.986, 2120.63, -71.1608, 2383.99, -56.0559, 2597.43, -47.6643, 2969.8, -11.0769, 3408.51, -57.7342, 3717.84, -77.874, 4274.1, -18.7972, 4605.1, 21.8182, 5033.3, 2.34966, 5546.22, -48.3356, 6026.3, -70.4894, 6804.54, -61.0908, 8010.98, 12.4196, 8676.26, -71.4964, 12957.6, 156.084, 3882.02, 72.5035, 2025.68, 60.6714, 1143.44, 55.048, -67.6447, 47.3287)
+
+[node name="Kaya" parent="." instance=ExtResource("1_0tvah")]
+z_index = 3
+position = Vector2(-3, 500)
+
+[node name="Camera2D" type="Camera2D" parent="Kaya"]
+position = Vector2(4, -4)
+zoom = Vector2(0.5, 0.5)
+limit_bottom = 1000
+limit_smoothed = true
+
+[node name="Music" parent="Kaya" instance=ExtResource("10_71axn")]
+
+[node name="DESERT_JOUR" type="ParallaxBackground" parent="."]
+
+[node name="CIEL" type="ParallaxLayer" parent="DESERT_JOUR"]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(4961, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="DESERT_JOUR/CIEL"]
+texture = ExtResource("1_6xth5")
+
+[node name="SOLEIL" type="ParallaxLayer" parent="DESERT_JOUR"]
+motion_scale = Vector2(0, 0)
+
+[node name="SoleilJour" type="Sprite2D" parent="DESERT_JOUR/SOLEIL"]
+material = SubResource("ShaderMaterial_2mgjn")
+position = Vector2(1, -137)
+texture = ExtResource("3_cpsya")
+script = ExtResource("4_axmeq")
+
+[node name="POINTLIGHT" type="PointLight2D" parent="DESERT_JOUR/SOLEIL/SoleilJour"]
+visible = false
+color = Color(0.941176, 0.929412, 0.917647, 1)
+energy = 12.74
+range_layer_min = -160
+range_layer_max = 10
+texture = SubResource("GradientTexture2D_tpmwt")
+texture_scale = 31.79
+
+[node name="PointLight2D" type="PointLight2D" parent="DESERT_JOUR/SOLEIL/SoleilJour"]
+color = Color(1, 0.811765, 0, 0.0901961)
+energy = 5.0
+range_layer_min = -160
+range_layer_max = 10
+texture = SubResource("GradientTexture2D_socpr")
+
+[node name="DUNES" type="ParallaxLayer" parent="DESERT_JOUR"]
+z_index = 3
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(9922, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="DESERT_JOUR/DUNES"]
+position = Vector2(0, 800)
+texture = ExtResource("5_dhb27")
+
+[node name="MIDGROUND" type="ParallaxLayer" parent="DESERT_JOUR"]
+z_index = 4
+motion_mirroring = Vector2(9922, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="DESERT_JOUR/MIDGROUND"]
+z_index = 1
+position = Vector2(-654, 961)
+texture = ExtResource("7_mohse")
+
+[node name="SUNLIGHT" type="DirectionalLight2D" parent="."]
+rotation = 1.18508
+color = Color(1, 0.823529, 0.384314, 1)
+energy = 1.71
+range_layer_min = -100
+range_layer_max = 250
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.898039)
+height = 0.48
+max_distance = 4265.0
+script = ExtResource("7_tyjig")
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9_hmyg7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

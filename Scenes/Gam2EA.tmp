@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxf8fvoecw2wl"]
+
+[ext_resource type="PackedScene" uid="uid://c0v15404i0pip" path="res://Scenes/Kaya.tscn" id="1_0tvah"]
+[ext_resource type="Texture2D" uid="uid://bmmndd8qhjugd" path="res://Sprites/landscapes/ciel_jour.png" id="1_6xth5"]
+[ext_resource type="Texture2D" uid="uid://13l2i32www8w" path="res://Sprites/landscapes/dunes_jour.png" id="2_kn3v4"]
+[ext_resource type="Texture2D" uid="uid://cebihbinjcunt" path="res://Sprites/landscapes/soleil_jour.png" id="3_cpsya"]
+[ext_resource type="Script" path="res://Scripts/SoleilJour.gd" id="4_axmeq"]
+
+[node name="Node2D" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-602.0]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, -174.005)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-202, 123.005)
+scale = Vector2(1.52266, 2.97917)
+build_mode = 1
+polygon = PackedVector2Array(-1043.57, 27.1905, -151.708, -31.2168, 145.797, 8.05594, 383.539, -23.1608, 2424.7, 70.4912, -67.6447, 47.3287)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Parallax_Ciel_J" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax_Ciel_J"]
+position = Vector2(-19, 25)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("1_6xth5")
+
+[node name="Parallax_Dunes_J" type="ParallaxLayer" parent="ParallaxBackground"]
+scale = Vector2(0.665, 0.665)
+motion_scale = Vector2(0.6, 0.6)
+motion_mirroring = Vector2(991.665, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax_Dunes_J"]
+position = Vector2(-306.767, 93.2331)
+scale = Vector2(0.240578, 0.240578)
+texture = ExtResource("2_kn3v4")
+
+[node name="Parallax_Soleil_J" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="SoleilJour" type="Sprite2D" parent="ParallaxBackground/Parallax_Soleil_J"]
+z_index = 10
+position = Vector2(1, -137)
+scale = Vector2(0.16777, 0.16777)
+texture = ExtResource("3_cpsya")
+script = ExtResource("4_axmeq")
+
+[node name="Kaya" parent="." instance=ExtResource("1_0tvah")]
+scale = Vector2(0.5, 0.5)
+
+[node name="Camera2D" type="Camera2D" parent="Kaya"]
+position = Vector2(4, -4)
+limit_bottom = 100000
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]

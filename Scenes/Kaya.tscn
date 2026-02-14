@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://c0v15404i0pip"]
+
+[ext_resource type="Script" uid="uid://ce68fx7v60xlj" path="res://Scripts/Kaya.gd" id="1_tg3nb"]
+[ext_resource type="Texture2D" uid="uid://b23rcwj0q0bv8" path="res://Sprites/characters/Kaya_anim.png" id="2_8n2ki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sfh6"]
+atlas = ExtResource("2_8n2ki")
+region = Rect2(0, 0, 1199, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7jkn"]
+atlas = ExtResource("2_8n2ki")
+region = Rect2(1199, 0, 1199, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0knu1"]
+atlas = ExtResource("2_8n2ki")
+region = Rect2(2398, 0, 1199, 2000)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_51505"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sfh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7jkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0knu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7jkn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_clmo7"]
+radius = 28.0
+height = 120.0
+
+[sub_resource type="Gradient" id="Gradient_wd2tl"]
+offsets = PackedFloat32Array(0, 0.615385)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bqfic"]
+gradient = SubResource("Gradient_wd2tl")
+fill = 1
+fill_from = Vector2(0.525862, 0.5)
+
+[node name="Kaya" type="CharacterBody2D"]
+script = ExtResource("1_tg3nb")
+metadata/_edit_horizontal_guides_ = []
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4.75, -61.2636)
+scale = Vector2(0.0608527, 0.0608527)
+sprite_frames = SubResource("SpriteFrames_51505")
+autoplay = "default"
+frame_progress = 0.707016
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(10, -64)
+shape = SubResource("CapsuleShape2D_clmo7")
+
+[node name="Lanterne" type="PointLight2D" parent="."]
+position = Vector2(14.5, -44)
+scale = Vector2(6.92188, 6.11978)
+enabled = false
+color = Color(0.647059, 0.811765, 1, 1)
+energy = 3.27
+range_layer_min = -100
+range_layer_max = 100
+texture = SubResource("GradientTexture2D_bqfic")
