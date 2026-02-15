@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://ow6ikb1bxpae"]
+
+[ext_resource type="Script" uid="uid://dp3ihrdkn310l" path="res://Scripts/inventory.gd" id="1_k5gp2"]
+[ext_resource type="PackedScene" uid="uid://bfu4uukkikhf5" path="res://Scenes/inventory_slot.tscn" id="2_yxepq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5gp2"]
+font_size = 12
+
+[node name="Inventory" type="Control" unique_id=2002893095]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k5gp2")
+
+[node name="InventoryWindow" type="Panel" parent="." unique_id=883585184]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -214.5
+offset_top = -114.0
+offset_right = 214.5
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SlotContainer" type="GridContainer" parent="InventoryWindow" unique_id=1661227072]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -97.5
+offset_right = 200.0
+offset_bottom = 97.5
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="InventorySlot" parent="InventoryWindow/SlotContainer" unique_id=1157760992 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="InventoryWindow/SlotContainer" unique_id=515054698 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot3" parent="InventoryWindow/SlotContainer" unique_id=1847971419 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot4" parent="InventoryWindow/SlotContainer" unique_id=585317618 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot5" parent="InventoryWindow/SlotContainer" unique_id=1317446256 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot6" parent="InventoryWindow/SlotContainer" unique_id=1487365721 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot7" parent="InventoryWindow/SlotContainer" unique_id=2051690828 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot8" parent="InventoryWindow/SlotContainer" unique_id=1608119462 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot9" parent="InventoryWindow/SlotContainer" unique_id=246133052 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot10" parent="InventoryWindow/SlotContainer" unique_id=1798611558 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot11" parent="InventoryWindow/SlotContainer" unique_id=15456403 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot12" parent="InventoryWindow/SlotContainer" unique_id=738105265 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot13" parent="InventoryWindow/SlotContainer" unique_id=1993211575 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot14" parent="InventoryWindow/SlotContainer" unique_id=1503411760 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InventorySlot15" parent="InventoryWindow/SlotContainer" unique_id=2002681378 instance=ExtResource("2_yxepq")]
+layout_mode = 2
+
+[node name="InfoText" type="Label" parent="InventoryWindow" unique_id=1845539789]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Un étrange objet duquel brille une inquiétante lumière."
+label_settings = SubResource("LabelSettings_k5gp2")
+vertical_alignment = 2

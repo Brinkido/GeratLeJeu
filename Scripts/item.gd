@@ -1,7 +1,7 @@
 extends Area2D
 
 #@onready var inventaire = get_node("../Inventaire.tscn")
-var inventaire = preload("res://scenes/Inventaire.tscn").instantiate()
+#var inventaire = preload("res://scenes/Inventaire.tscn").instantiate()
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -11,6 +11,8 @@ func _process(delta: float) -> void:
 	pass
 func _on_body_entered(_body):
 	print("picked up")
-	inventaire.additem()
+	#add_child(inventaire)
+	#await inventaire.tree_entered
+	Inventaire.additem()
 	queue_free()
 	

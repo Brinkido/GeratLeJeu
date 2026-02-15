@@ -22,6 +22,7 @@ config/icon="res://image.png"
 [autoload]
 
 Music="*res://Scenes/Music.tscn"
+Inventaire="*uid://pfvqecrv2ckk"
 
 [display]
 

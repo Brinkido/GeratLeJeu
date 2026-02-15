@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bfu4uukkikhf5"]
+
+[ext_resource type="Script" uid="uid://c01qslnjaajay" path="res://Scripts/inventory_slot.gd" id="1_0cu6i"]
+[ext_resource type="Texture2D" uid="uid://w6r0oq8y25nt" path="res://Sprites/items/sword.png" id="2_pnayc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6h8ck"]
+shadow_color = Color(0, 0, 0, 0.74509805)
+
+[node name="InventorySlot" type="TextureButton" unique_id=1157760992]
+custom_minimum_size = Vector2(64, 64)
+script = ExtResource("1_0cu6i")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=179992389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pnayc")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="." unique_id=167344058]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Nom"
+label_settings = SubResource("LabelSettings_6h8ck")
+horizontal_alignment = 2
+vertical_alignment = 2
